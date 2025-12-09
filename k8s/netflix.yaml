@@ -32,5 +32,5 @@ spec:
   selector:
     app: netflix
   ports:
-    - port: 80        # exposed by AWS LB
-      targetPort: 80  # container port
+    - port: 80
+      targetPort: 80
