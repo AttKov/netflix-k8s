@@ -1,32 +1,32 @@
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: netflix-deployment
-  namespace: netflix
-  labels:
-    app: netflix
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: netflix
-  template:
-    metadata:
-      labels:
-        app: netflix
-    spec:
-      containers:
-        - name: netflix
-          image: atikovesdi/netflix:latest
-          ports:
-            - containerPort: 80
-
----
 apiVersion: v1
 kind: Service
 metadata:
   name: netflix-service
   namespace: netflix
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+spec:
+  type: LoadBalancer
+  selector:
+    app: netflix
+  ports:
+    - port: 80
+      targetPort: apiVersion: v1
+kind: Service
+metadata:
+  name: netflix-service
+  namespace: netflix
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+spec:
+  type: LoadBalancer
+  apiVersion: v1
+kind: Service
+metadata:
+  name: netflix-service
+  namespace: netflix
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
 spec:
   type: LoadBalancer
   selector:
@@ -34,3 +34,4 @@ spec:
   ports:
     - port: 80
       targetPort: 80
+
